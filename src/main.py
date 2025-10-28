@@ -8,7 +8,7 @@ from api.public.meta import router as public_meta_router
 #     await init_db()
 #     yield
 
-app = FastAPI(title="Agent Builder Server")#, lifespan=lifespan)
+app = FastAPI(title="ClosureGuard AI")#, lifespan=lifespan)
 
 app.include_router(public_meta_router, prefix="/api")
 

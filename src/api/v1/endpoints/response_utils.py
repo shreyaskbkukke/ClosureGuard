@@ -17,6 +17,7 @@ def make_responses(
     success_description: str = "",
     include_404: bool = False,
     include_403: bool = False,
+    exclude_codes: list[int] | None = None,
 ) -> Dict[int, Dict[str, Any]]:
     """Build a responses dict for FastAPI route decorators.
 
@@ -39,5 +40,9 @@ def make_responses(
         responses[404] = {"model": ErrorResponse, "description": "Not found"}
     if include_403:
         responses[403] = {"model": ErrorResponse, "description": "Access forbidden"}
+    
+    if exclude_codes:
+        for code in exclude_codes:
+            responses.pop(code, None)
 
     return responses

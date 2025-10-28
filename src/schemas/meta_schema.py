@@ -12,3 +12,7 @@ class VersionData(BaseModel):
     version: str
     commit: str
     env: str
+
+
+class HealthData(BaseModel):
+    status: str
